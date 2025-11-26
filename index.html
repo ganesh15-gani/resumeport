@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" rel="stylesheet" />
+
+  <style>
+    /* Inline overlay styles (same as previous) */
+    .info-box { position: relative; overflow: visible; }
+    .extra-projects {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: .4rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(247,247,247,0.98));
+      box-shadow: 0 6px 30px rgba(0,0,0,0.12);
+      transform-origin: top;
+      transform: scaleY(0);
+      opacity: 0;
+      z-index: 50;
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), opacity .2s ease;
+      align-items: stretch;
+      overflow: auto;
+    }
+    .extra-projects.visible { transform: scaleY(1); opacity: 1; }
+
+    .extra-topbar { position: absolute; top: .4rem; right: .6rem; display:flex; gap:.4rem; z-index:60; }
+    .extra-title { position: absolute; top: .6rem; left: 1rem; font-weight:600; color:var(--main-color,#00abf0); z-index:60; font-size:.95rem; }
+
+    .project-card { flex: 1 1 16rem; border: var(--border, .125rem solid #00abf0); border-radius: .4rem; padding:.6rem; display:flex; flex-direction:column; gap:.5rem; min-width:220px; background:#fff; }
+    .project-card .project-media { height: 9.5rem; border-radius:.3rem; overflow:hidden; display:flex; background:#f6f6f6; }
+
+    /* COLLAGE: 2x2 grid for food project */
+    .collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: .25rem;
+      width: 100%;
+      height: 100%;
+    }
+    .collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: .25rem;
+      transition: transform .35s ease;
+      cursor: pointer;
+    }
+    .collage img:hover { transform: scale(1.05); }
+
+    .project-links { margin-top: auto; display:flex; gap:.6rem; justify-content:flex-end; }
+    .small-btn { padding:.45rem .7rem; border-radius:.3rem; border:var(--border, .125rem solid #00abf0); background:transparent; color:var(--main-color,#00abf0); text-decoration:none; font-weight:500; }
+    .small-btn.primary { background:var(--main-color,#00abf0); color:#fff; }
+
+    @media (max-width:900px) {
+      .extra-projects { flex-direction: column; top:.8rem; left:.6rem; right:.6rem; bottom:.6rem; }
+      .project-card { min-width:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="cover cover-left"></div>
+    <div class="cover cover-right turn"></div>
+
+    <div class="book">
+
+      <!-- Profile Page -->
+      <div class="book-page page-left">
+        <div class="profile-page">
+          <img src="gani3.jpg" alt="Profile Picture" />
+          <h1>Golla Ganesh</h1>
+          <h3>Frontend Developer</h3>
+
+          <div class="social-media">
+            <a href="#"><i class="bx bxl-facebook"></i></a>
+            <a href="#"><i class="bx bxl-twitter"></i></a>
+            <a href="#"><i class="bx bxl-linkedin"></i></a>
+            <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+          </div>
+
+          <p>
+            Hi, I’m Ganesh, a passionate Frontend Developer who loves turning creative ideas into interactive,
+            user-friendly digital experiences. I specialize in building modern, responsive, and visually appealing
+            websites using HTML, CSS, JavaScript, and React.js.
+          </p>
+
+          <div class="btn-box">
+            <a href="#" class="btn">Download CV</a>
+            <a href="#" class="btn contact-me">Contact Me</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- (other pages unchanged) -->
+      <div class="book-page page-right turn" id="turn-1">
+        <div class="page-front">
+          <h1 class="title">Work Experience</h1>
+          <div class="workeduc-box">
+            <div class="workeduc-content">
+              <span class="year"><i class="bx bxs-calendar"></i> 2022 - 2023</span>
+              <h3>Web Developer</h3>
+              <p>I specialize in HTML, CSS, JavaScript, and React.js...</p>
+            </div>
+            <div class="workeduc-content">
+              <span class="year"><i class="bx bxs-calendar"></i> 2023 - 2024</span>
+              <h3>UI/UX Design</h3>
+              <p>I create intuitive and visually appealing UI/UX designs...</p>
+            </div>
+            <div class="workeduc-content">
+              <span class="year"><i class="bx bxs-calendar"></i> 2024 - 2025</span>
+              <h3>SQL - Database</h3>
+              <p>I have experience with SQL for designing and managing databases...</p>
+            </div>
+          </div>
+          <span class="number-page">1</span>
+          <span class="nextprev-btn next" data-page="turn-1"><i class="bx bx-chevron-right"></i></span>
+        </div>
+        <div class="page-back">
+          <h1 class="title">Education</h1>
+          <div class="workeduc-box">
+            <div class="workeduc-content"><span class="year"><i class="bx bxs-calendar"></i> 2020</span><h3>SSC 10th Class</h3><p>... <span>9.2 Grade</span></p></div>
+            <div class="workeduc-content"><span class="year"><i class="bx bxs-calendar"></i> 2020 - 2022</span><h3>Intermediate</h3><p>... <span>9.8 Grade</span></p></div>
+            <div class="workeduc-content"><span class="year"><i class="bx bxs-calendar"></i> 2022 - 2026</span><h3>B-Tech</h3><p>... <span>8.5 CGPA</span></p></div>
+          </div>
+          <span class="number-page">2</span>
+          <span class="nextprev-btn back" data-page="turn-1"><i class="bx bx-chevron-left"></i></span>
+        </div>
+      </div>
+
+      <div class="book-page page-right turn" id="turn-2">
+        <div class="page-front">
+          <h1 class="title">My Services</h1>
+          <div class="services-box">
+            <div class="services-content"><i class="bx bx-code-alt"></i><h3>Web Design</h3><p>Web development is the process of building websites.</p><a href="#" class="btn">Read More</a></div>
+            <div class="services-content"><i class="bx bxs-paint"></i><h3>Graphics Design</h3><p>Creative designs for websites.</p><a href="#" class="btn">Read More</a></div>
+            <div class="services-content"><i class="bx bx-bar-chart-alt"></i><h3>Digital Marketing</h3><p>Promoting products online.</p><a href="#" class="btn">Read More</a></div>
+            <div class="services-content"><i class="bx bxs-edit-alt"></i><h3>Content Writing</h3><p>Creating written material for digital platforms.</p><a href="#" class="btn">Read More</a></div>
+          </div>
+          <span class="number-page">3</span>
+          <span class="nextprev-btn next" data-page="turn-2"><i class="bx bx-chevron-right"></i></span>
+        </div>
+        <div class="page-back">
+          <h1 class="title">My Skills</h1>
+          <div class="skills-box">
+            <div class="skills-content"><h3>Frontend</h3><div class="content"><span><i class="bx bxl-html5"></i>HTML</span><span><i class="bx bxl-css3"></i>CSS</span><span><i class="bx bxl-javascript"></i>JS</span></div></div>
+            <div class="skills-content"><h3>Backend</h3><div class="content"><span><i class="bx bxl-python"></i>Python</span><span><i class="bx bxl-nodejs"></i>Node</span></div></div>
+            <div class="skills-content"><h3>Database</h3><div class="content"><span><img src="monggggg.png" alt="MongoDB" width="20%"> MongoDB</span><span><i class="bx bx-server"></i> XAMPP</span></div></div>
+            <div class="skills-content"><h3>UI/UX Design</h3><div class="content"><span><i class="bx bxl-figma"></i> Figma</span></div></div>
+          </div>
+          <span class="number-page">4</span>
+          <span class="nextprev-btn back" data-page="turn-2"><i class="bx bx-chevron-left"></i></span>
+        </div>
+      </div>
+
+      <!-- Latest Project -->
+      <div class="book-page page-right turn" id="turn-3">
+        <div class="page-front">
+          <h1 class="title">Latest Project</h1>
+
+          <div class="portfolio-box">
+            <div class="img-box"><img src="crypto.png" alt="Crypto Project" /></div>
+
+            <div class="info-box">
+              <div class="info-title">Featured / Latest</div>
+
+              <div style="padding-top:1.2rem;">
+                <h3>Crypto Place</h3>
+                <a href="#" style="color:var(--main-color); text-decoration:none; font-size:.95rem;">Live Demo <i class="bx bx-link-external"></i></a>
+              </div>
+
+              <p style="margin-top:.6rem; margin-bottom:.2rem;">Tech Used: React</p>
+              <p style="margin-bottom:.8rem;">This is used to check coin values in Dollars, Euros and Rupees. Uses CoinGecko API.</p>
+
+              <div class="btn-box" style="gap:.6rem;">
+                <a href="#" id="show-more-projects" class="btn">My Projects</a>
+                <a href="#" class="btn">Source Code</a>
+              </div>
+
+              <!-- INLINE overlay -->
+              <div id="extraProjects" class="extra-projects" aria-hidden="true">
+                <div class="extra-topbar">
+                  <button id="closeExtra" class="small-btn">Close</button>
+                </div>
+                <div class="extra-title">More Projects</div>
+
+                <!-- FOOD: collage with 4 images (2x2) -->
+                <div class="project-card" id="proj-food">
+                  <div class="project-media">
+                    <div class="collage" role="img" aria-label="Food project collage">
+                      <img src="IMG-20251126-WA0022.jpg" alt="Food image 1">
+                      <img src="food2.jpg" alt="Food image 2">
+                      <img src="food3.jpg" alt="Food image 3">
+                      <img src="food4.jpg" alt="Food image 4">
+                    </div>
+                  </div>
+                  <h3>Online Food Delivery</h3>
+                  <p>Responsive demo combining menu, cart and ordering. Replace the collage images with your screenshots.</p>
+                  <div class="project-links">
+                    <a class="small-btn" href="#" target="_blank">Live Demo</a>
+                    <a class="small-btn" href="#" target="_blank">Source</a>
+                  </div>
+                </div>
+
+                <!-- Movie Ticket -->
+                <div class="project-card" id="proj-movie">
+                  <div class="project-media">
+                    <img src="IMG-20251126-WA0021.jpg" alt="Movie Ticket Project">
+                  </div>
+                  <h3>Online Movie Ticket</h3>
+                  <p>Movie listing, seat selection, and booking flow with QR ticket generation (demo).</p>
+                  <div class="project-links">
+                    <a class="small-btn primary" href="#" target="_blank">Live Demo</a>
+                    <a class="small-btn" href="#" target="_blank">Source</a>
+                  </div>
+                </div>
+
+              </div> <!-- /extra-projects -->
+
+            </div> <!-- /.info-box -->
+          </div>
+
+          <span class="number-page">5</span>
+          <span class="nextprev-btn next" data-page="turn-3"><i class="bx bx-chevron-right"></i></span>
+        </div>
+
+        <div class="page-back">
+          <h1 class="title">Contact Me!</h1>
+          <div class="contact-box">
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="d57f46d2-564a-449e-8db4-d9a3d603e312" />
+              <input type="text" name="name" class="field" placeholder="Full Name" required />
+              <input type="email" name="email" class="field" placeholder="Email Address" required />
+              <textarea name="message" cols="30" rows="10" class="field" placeholder="Your Message" required></textarea>
+              <input type="submit" class="btn" value="Send Message" />
+            </form>
+          </div>
+
+          <span class="number-page">6</span>
+          <span class="nextprev-btn back" data-page="turn-3"><i class="bx bx-chevron-left"></i></span>
+          <a href="#" class="back-profile"><p>Profile</p><i class="bx bxs-user"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Page turning (same as before)
+    const pageTurnBtn = document.querySelectorAll('.nextprev-btn');
+    pageTurnBtn.forEach((el, index) => {
+      el.onclick = () => {
+        const pageTurnId = el.getAttribute('data-page');
+        const pageTurn = document.getElementById(pageTurnId);
+        if (!pageTurn) return;
+        if (pageTurn.classList.contains('turn')) {
+          pageTurn.classList.remove('turn');
+          setTimeout(() => { pageTurn.style.zIndex = 20 - index; }, 500);
+        } else {
+          pageTurn.classList.add('turn');
+          setTimeout(() => { pageTurn.style.zIndex = 20 + index; }, 500);
+        }
+      };
+    });
+
+    // Contact Me flips all pages
+    const pages = document.querySelectorAll('.book-page.page-right');
+    const contactMeBtn = document.querySelector('.btn.contact-me');
+    if (contactMeBtn) {
+      contactMeBtn.onclick = () => {
+        pages.forEach((page, index) => {
+          setTimeout(() => {
+            page.classList.add('turn');
+            setTimeout(() => { page.style.zIndex = 20 + index; }, 500);
+          }, (index + 1) * 200 + 100);
+        });
+      };
+    }
+
+    // Back profile reverse flipping
+    let totalPages = pages.length;
+    let pageIndex = totalPages - 1;
+    function reverseIndex() {
+      pageIndex--;
+      if (pageIndex < 0) pageIndex = totalPages - 1;
+      return pageIndex;
+    }
+    const backProfileBtn = document.querySelector('.back-profile');
+    if (backProfileBtn) {
+      backProfileBtn.onclick = (e) => {
+        e.preventDefault();
+        pages.forEach((_, index) => {
+          setTimeout(() => {
+            const current = reverseIndex();
+            pages[current].classList.remove('turn');
+            setTimeout(() => {
+              const current2 = reverseIndex();
+              pages[current2].style.zIndex = 10 + index;
+            }, 500);
+          }, (index + 1) * 200 + 100);
+        });
+      };
+    }
+
+    // Inline extra projects toggle + behavior
+    const showMoreBtn = document.getElementById('show-more-projects');
+    const extraProjects = document.getElementById('extraProjects');
+    const closeExtra = document.getElementById('closeExtra');
+
+    function toggleExtraProjects() {
+      if (!extraProjects) return;
+      const visible = extraProjects.classList.toggle('visible');
+      extraProjects.setAttribute('aria-hidden', !visible);
+      showMoreBtn.textContent = visible ? 'Hide Projects' : 'My Projects';
+      if (visible) {
+        // focus first image for accessibility
+        const firstImg = extraProjects.querySelector('img');
+        if (firstImg) firstImg.focus?.();
+      }
+    }
+
+    if (showMoreBtn && extraProjects) {
+      showMoreBtn.addEventListener('click', (e) => { e.preventDefault(); toggleExtraProjects(); });
+    }
+    if (closeExtra) closeExtra.addEventListener('click', (e) => { e.preventDefault(); toggleExtraProjects(); });
+
+    // close overlay by clicking on empty overlay area inside info-box
+    if (extraProjects) {
+      extraProjects.addEventListener('click', (e) => {
+        if (e.target === extraProjects) toggleExtraProjects();
+      });
+    }
+    // Esc key closes overlay
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && extraProjects && extraProjects.classList.contains('visible')) {
+        toggleExtraProjects();
+      }
+    });
+  </script>
+</body>
+</html>
